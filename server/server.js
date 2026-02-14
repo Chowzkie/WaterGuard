@@ -41,7 +41,7 @@ const server = http.createServer(app);
 const io = new Server(server, {
   cors: {
     // Define allowed origins for Cross-Origin Resource Sharing
-    origin: ["https://waterguardapp.com", "https://www.waterguardapp.com"], 
+    origin: ["http://localhost:5173"], 
     // Define allowed HTTP methods for socket requests
     methods: ["GET", "POST", "PUT", "DELETE"],
   },

@@ -297,14 +297,14 @@ function App() {
                     axios.get(`${API_BASE_URL}/api/alerts?lifecycle=History`)
                 ]);
 
-                const newActiveAlerts = activeRes.data;
+                const newActiveAlerts = Array.isArray(activeRes.data) ? activeRes.data : []
 
                 setActiveAlerts(prevAlerts => {
-                    const oldAlertsMap = new Map(prevAlerts.map(a => [a._id, a]));
-                    const trulyNewAlerts = newActiveAlerts.filter(a => !oldAlertsMap.has(a._id));
+                    const currentPrev = Array.isArray(prevAlerts) ? prevAlerts : [];
+                    const oldAlertsMap = new Map(currentPrev.map(a => [a._id, a]));                                        const trulyNewAlerts = newActiveAlerts.filter(a => !oldAlertsMap.has(a._id));
                     const updatedAlerts = newActiveAlerts.filter(a => {
-                        const oldAlert = oldAlertsMap.get(a._id);
-                        return oldAlert && oldAlert.severity !== a.severity;
+                    const oldAlert = oldAlertsMap.get(a._id);
+                    return oldAlert && oldAlert.severity !== a.severity;
                     });
                     const allTriggeringEvents = [...trulyNewAlerts, ...updatedAlerts];
 

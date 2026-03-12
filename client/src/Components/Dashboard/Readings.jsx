@@ -87,7 +87,7 @@ const ReadingCard = ({ title, paramKey, value, min, max, unit, status, selectedD
     const displayDeviceID = selectedDeviceId ? selectedDeviceId.toUpperCase() : '';
     const unitTooltip = UNIT_DEFINITIONS[paramKey] || '';
 
-    if (status === 'Offline') {
+    if (status === 'Online') {
         return (
             <div className={ReadingsStyle['offline-readings']}>
                 <div className={ReadingsStyle['offline-card']}>
